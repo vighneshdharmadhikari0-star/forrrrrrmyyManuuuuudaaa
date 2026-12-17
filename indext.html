@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Manuuu ❤️</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: radial-gradient(circle, #65002e, #210014, #080008);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-family: cursive;
+  color: white;
+  padding: 25px 10px 35px;
+  position: relative;
+}
+
+/* Background glow */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 20%, #ff176522, transparent 35%),
+    radial-gradient(circle at 80% 80%, #ff176533, transparent 40%);
+  pointer-events: none;
+}
+
+/* Heading */
+h1 {
+  color: #ff9ac5;
+  text-align: center;
+  font-size: clamp(23px, 5vw, 38px);
+  text-shadow: 0 0 15px #ff0066;
+  animation: glow 2s infinite alternate;
+  z-index: 2;
+}
+
+@keyframes glow {
+  to { text-shadow: 0 0 30px #ff5b9d, 0 0 45px #ff1765; }
+}
+
+/* Corner flowers */
+.corner {
+  position: fixed;
+  font-size: clamp(35px, 7vw, 65px);
+  z-index: 5;
+  filter: drop-shadow(0 0 12px #ff3989);
+  animation: cornerFloat 3s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.top-left { top: 12px; left: 12px; }
+.top-right { top: 12px; right: 12px; animation-delay: 1s; }
+.bottom-left { bottom: 12px; left: 12px; animation-delay: 1.5s; }
+.bottom-right { bottom: 12px; right: 12px; animation-delay: .5s; }
+
+@keyframes cornerFloat {
+  to { transform: translateY(-12px) rotate(15deg) scale(1.15); }
+}
+
+/* Main scene */
+.scene {
+  position: relative;
+  width: min(92vw, 470px);
+  height: min(92vw, 470px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2;
+}
+
+/* Main flower */
+.flower {
+  width: 230px;
+  height: 230px;
+  position: relative;
+  animation: flowerPulse 3s infinite alternate;
+  filter: drop-shadow(0 0 20px #ff175f);
+  z-index: 3;
+}
+
+@keyframes flowerPulse {
+  to { transform: scale(1.07) rotate(3deg); }
+}
+
+.petal {
+  position: absolute;
+  width: 100px;
+  height: 145px;
+  left: 65px;
+  top: 15px;
+  border-radius: 50% 50% 45% 45%;
+  transform-origin: 50% 95%;
+  background: linear-gradient(#ffb6d0, #e60050, #79002c);
+  border: 2px solid #ff7eae;
+  box-shadow: 0 0 18px #ff2873;
+}
+
+.petal:nth-child(1) { transform: rotate(0deg); }
+.petal:nth-child(2) { transform: rotate(60deg); }
+.petal:nth-child(3) { transform: rotate(120deg); }
+.petal:nth-child(4) { transform: rotate(180deg); }
+.petal:nth-child(5) { transform: rotate(240deg); }
+.petal:nth-child(6) { transform: rotate(300deg); }
+
+.petal:nth-child(even) {
+  background: linear-gradient(#ffc4dc, #ff397a, #a90043);
+}
+
+.core {
+  position: absolute;
+  top: 80px;
+  left: 80px;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffb5d0, #ff1765, #a00036);
+  box-shadow: 0 0 30px #ff6caa;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 12px;
+  font-weight: bold;
+  text-align: center;
+  z-index: 4;
+}
+
+/* First rotating love orbit */
+.orbit {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border: 1px dashed rgba(255, 140, 190, .4);
+  border-radius: 50%;
+  animation: rotate 14s linear infinite;
+}
+
+.orbit span {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: white;
+  white-space: nowrap;
+  font-size: clamp(11px, 3vw, 16px);
+  font-weight: bold;
+  text-shadow: 0 0 12px #ff0066, 0 0 20px #ff4f9b;
+  animation: textGlow 1s infinite alternate;
+}
+
+/* Second rotating orbit */
+.orbit-two {
+  position: absolute;
+  width: 80%;
+  height: 80%;
+  border: 1px dotted rgba(255, 120, 180, .4);
+  border-radius: 50%;
+  animation: rotateReverse 18s linear infinite;
+}
+
+.orbit-two span {
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 12px;
+  color: #ffb0d0;
+  text-shadow: 0 0 15px #ff1765;
+}
+
+@keyframes rotate {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes rotateReverse {
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes textGlow {
+  to {
+    color: #ff9fc7;
+    text-shadow: 0 0 25px #ff0066;
+  }
+}
+
+/* Floating love messages */
+.love-text {
+  position: fixed;
+  left: 0;
+  bottom: -50px;
+  white-space: nowrap;
+  color: #ff9ac5;
+  font-size: clamp(13px, 3vw, 19px);
+  font-weight: bold;
+  pointer-events: none;
+  z-index: 1;
+  text-shadow: 0 0 12px #ff0066, 0 0 25px #ff4b91;
+  animation: loveRise linear forwards;
+}
+
+@keyframes loveRise {
+  0% {
+    transform: translateY(0) rotate(-8deg) scale(.7);
+    opacity: 0;
+  }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% {
+    transform: translateY(-115vh) rotate(12deg) scale(1.2);
+    opacity: 0;
+  }
+}
+
+/* Floating hearts */
+.heart {
+  position: fixed;
+  bottom: -30px;
+  color: #ff579b;
+  font-size: 24px;
+  pointer-events: none;
+  z-index: 1;
+  animation: float 7s linear forwards;
+}
+
+@keyframes float {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Falling petals */
+.falling-petal {
+  position: fixed;
+  top: -30px;
+  pointer-events: none;
+  z-index: 4;
+  animation: petalFall linear forwards;
+}
+
+@keyframes petalFall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* Main message */
+.message {
+  color: #ffb2d0;
+  text-align: center;
+  font-size: clamp(16px, 4vw, 21px);
+  margin-top: 20px;
+  text-shadow: 0 0 12px #ff2873;
+  animation: glow 2s infinite alternate;
+  z-index: 2;
+  line-height: 1.7;
+}
+
+/* Music */
+.music-player {
+  text-align: center;
+  margin: 20px;
+  color: pink;
+  z-index: 5;
+}
+
+#musicButton, #letterButton {
+  background: linear-gradient(45deg, #ff1765, #a00050);
+  color: white;
+  border: 2px solid pink;
+  padding: 14px 24px;
+  border-radius: 40px;
+  font-size: 16px;
+  box-shadow: 0 0 20px #ff1765;
+  cursor: pointer;
+  font-family: cursive;
+  transition: .3s;
+}
+
+#musicButton:hover, #letterButton:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 35px #ff1765;
+}
+
+/* Secret letter */
+.letter-box {
+  display: none;
+  width: min(90vw, 420px);
+  padding: 24px;
+  margin: 15px auto;
+  border: 1px solid #ff8bbd;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #65002e, #270014);
+  box-shadow: 0 0 30px #ff1765;
+  text-align: center;
+  color: #ffd0e1;
+  line-height: 1.8;
+  animation: letterOpen 1s ease;
+  z-index: 5;
+}
+
+.letter-box.show {
+  display: block;
+}
+
+@keyframes letterOpen {
+  from { opacity: 0; transform: scale(.7) translateY(20px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+footer {
+  margin-top: 15px;
+  color: #ff85b7;
+  font-size: 13px;
+  text-align: center;
+  z-index: 2;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Corner flowers -->
+<div class="corner top-left">🌹</div>
+<div class="corner top-right">🌷</div>
+<div class="corner bottom-left">🌸</div>
+<div class="corner bottom-right">🌹</div>
+
+<h1>🌹 FOR MY MANUUU 🌹</h1>
+
+<div class="scene">
+
+  <div class="orbit">
+    <span>I LOVE YOU MANUUU ❤️ I LOVE YOU MANUUU ❤️</span>
+  </div>
+
+  <div class="orbit-two">
+    <span>FOREVER YOURS ♾️ MY CUTEST MANUUU 💗</span>
+  </div>
+
+  <div class="flower">
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+
+    <div class="core">
+      LOVE<br>YOU ❤️
+    </div>
+  </div>
+
+</div>
+
+<div class="message">
+  You're my favourite person ❤️<br>
+  Forever and always, Manuuu ♾️<br>
+  You're my sweetest little happiness 🌷
+</div>
+
+<!-- Music player -->
+<div class="music-player">
+  <button id="musicButton" onclick="toggleMusic()">
+    ❤️ Play Our Song
+  </button>
+  <p>Our little love melody 🎶</p>
+</div>
+
+<audio id="ourSong" loop>
+  <source src="love-song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Secret letter button -->
+<button id="letterButton" onclick="toggleLetter()">
+  💌 A Little Letter For Manuuu
+</button>
+
+<div class="letter-box" id="loveLetter">
+  <h2>For My Manuuu ❤️</h2>
+
+  My sweetest Manuuu,
+
+  You are my favourite notification,
+  my happiest thought and my cutest reason to smile.
+
+  Every flower in this little garden reminds me
+  how special you are.
+
+  I may not always have the perfect words,
+  but I will always have a heart full of love
+  and appreciation for you.
+
+  Thank you for being you.
+
+  <h3>I LOVEEEE YOUUU MANUUUU ❤️🌹</h3>
+  <p>Forever and always ♾️</p>
+</div>
+
+<footer>
+  Made with endless love, just for Manuuu ❤️
+</footer>
+
+<script>
+
+const song = document.getElementById("ourSong");
+const musicButton = document.getElementById("musicButton");
+
+async function toggleMusic() {
+  if (song.paused) {
+    try {
+      await song.play();
+      musicButton.innerHTML = "⏸ Pause Our Song";
+    } catch (error) {
+      alert("Please check that love-song.mp3 is uploaded beside index.html.");
+    }
+  } else {
+    song.pause();
+    musicButton.innerHTML = "❤️ Play Our Song";
+  }
+}
+
+function toggleLetter() {
+  document.getElementById("loveLetter").classList.toggle("show");
+}
+
+/* Floating hearts */
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = Math.random() > .5 ? "♥" : "♡";
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (5 + Math.random() * 4) + "s";
+
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 9500);
+}
+
+/* Floating love messages */
+const loveMessages = [
+  "I LOVEEE YOU MANUUU ❤️",
+  "MY CUTEST GIRL 🌸",
+  "YOU ARE MY HAPPINESS 💗",
+  "FOREVER YOURS ♾️",
+  "MY FAVOURITE PERSON ❤️",
+  "MUCH LOVE FOR YOU MANUUU 🌹",
+  "YOU MAKE MY WORLD BEAUTIFUL 💕",
+  "MERI MANUUUU 💖"
+];
+
+function createLoveText() {
+  const text = document.createElement("div");
+  text.className = "love-text";
+  text.innerText = loveMessages[
+    Math.floor(Math.random() * loveMessages.length)
+  ];
+
+  text.style.left = Math.random() * 75 + "vw";
+  text.style.animationDuration = (7 + Math.random() * 5) + "s";
+
+  document.body.appendChild(text);
+  setTimeout(() => text.remove(), 12500);
+}
+
+/* Falling flower petals */
+function createPetal() {
+  const petal = document.createElement("div");
+  petal.className = "falling-petal";
+  petal.innerText = Math.random() > .5 ? "🌸" : "🌷";
+
+  petal.style.left = Math.random() * 100 + "vw";
+  petal.style.fontSize = (13 + Math.random() * 17) + "px";
+  petal.style.animationDuration = (6 + Math.random() * 5) + "s";
+
+  document.body.appendChild(petal);
+  setTimeout(() => petal.remove(), 11500);
+}
+
+setInterval(createHeart, 700);
+setInterval(createLoveText, 1200);
+setInterval(createPetal, 900);
+
+</script>
+
+</body>
+</html>
